@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:device_preview/device_preview.dart';
+// import 'package:device_preview/device_preview.dart';  // Commented out due to dependency conflicts
 import 'firebase_options.dart';
 import 'services/firebase_service.dart';
 import 'services/notification_service.dart';
@@ -21,18 +21,12 @@ void main() async {
     final firebaseService = FirebaseService();
     final notificationService = NotificationService();
 
-    // Run app with DevicePreview
+    // Run app
     runApp(
-      DevicePreview(
-        enabled: true,
-        tools: const [
-          ...DevicePreview.defaultTools,
-        ],
-        builder: (context) => App(
-          prefs: prefs,
-          firebaseService: firebaseService,
-          notificationService: notificationService,
-        ),
+      App(
+        prefs: prefs,
+        firebaseService: firebaseService,
+        notificationService: notificationService,
       ),
     );
   } catch (e) {

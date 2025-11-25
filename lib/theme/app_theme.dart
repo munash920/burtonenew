@@ -9,7 +9,7 @@ class AppTheme {
   static const Color inactiveGrey = Color(0xFF9E9E9E);
 
   // Card Styling
-  static final CardTheme cardTheme = CardTheme(
+  static final CardThemeData cardTheme = CardThemeData(
     elevation: 2,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
